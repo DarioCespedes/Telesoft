@@ -5,6 +5,7 @@ import SuppliersPage from "./pages/Supplierspage";
 import SalesPage from "./pages/SalesPage";
 import LoginPage from "./pages/LoginPage";
 import ProtectedRoute from "./componentes/ProtectedRoute";
+import SalesHistoryPage from "./pages/SalesHistoryPage"
 
 function App() {
   const user = JSON.parse(localStorage.getItem("user") || "null");
@@ -43,6 +44,12 @@ function App() {
         <Route path="/sales" element={
           <ProtectedRoute>
             <SalesPage />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/historysales" element={
+          <ProtectedRoute>
+            < SalesHistoryPage />
           </ProtectedRoute>
         } />
 

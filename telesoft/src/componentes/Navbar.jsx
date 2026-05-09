@@ -48,6 +48,27 @@ function Navbar() {
               </Link>
             </li>
 
+            <li className="nav-item">
+              <Link className="nav-link" to="/historysales">
+                Historial
+              </Link>
+            </li>
+
+
+            <button
+              className="btn btn-light text-dark fw-semibold shadow-sm"
+              onClick={() => {
+                localStorage.clear();
+                window.location.href = "/login";
+              }}
+            >
+              <i className="bi bi-box-arrow-right"></i>
+              Salir
+            </button>
+
+
+
+           
           </ul>
         </div>
 

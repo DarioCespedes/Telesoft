@@ -16,6 +16,50 @@ class SaleIn(BaseModel):
     items: List[SaleItem]
 
 
+@router.get("/sales")
+async def get_sales():
+
+    sales = await Sale.all()\
+        .prefetch_related(
+            "user",
+            "details__product"
+        )
+
+    result = []
+
+    for sale in sales:
+
+        details = []
+
+        for d in await sale.details.all():
+
+            await d.fetch_related("product")
+
+            details.append({
+                "id": d.id,
+                "quantity": d.quantity,
+                "unit_price": float(d.unit_price),
+                "subtotal": float(d.subtotal),
+                "product": {
+                    "id": d.product.id,
+                    "name": d.product.name
+                }
+            })
+
+        result.append({
+            "id": sale.id,
+            "fecha": sale.fecha,
+            "total": float(sale.total),
+            "user": {
+                "id": sale.user.id,
+                "name": sale.user.name
+            },
+            "details": details
+        })
+
+    return result
+
+
 @router.post("/sales")
 async def create_sale(data: SaleIn):
 
